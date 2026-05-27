@@ -1,0 +1,55 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "api/create-pix.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "api/transaction.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "api/webhook.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "public/**",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/create-pix",
+      "dest": "/api/create-pix.js"
+    },
+    {
+      "src": "/api/transaction",
+      "dest": "/api/transaction.js"
+    },
+    {
+      "src": "/api/webhook",
+      "dest": "/api/webhook.js"
+    },
+    {
+      "src": "/checkout-g2.html",
+      "dest": "/public/checkout-g2.html"
+    },
+    {
+      "src": "/checkout-g3case.html",
+      "dest": "/public/checkout-g3case.html"
+    },
+    {
+      "src": "/checkout-mini.html",
+      "dest": "/public/checkout-mini.html"
+    },
+    {
+      "src": "/img/(.*)",
+      "dest": "/public/img/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/public/$1"
+    }
+  ]
+}
